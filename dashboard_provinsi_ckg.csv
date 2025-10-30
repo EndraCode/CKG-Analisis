@@ -1,0 +1,16 @@
+Provinsi,Jumlah_Terlayani,Persentase_Capaian,Jumlah_Puskesmas,Status
+Jawa Tengah,5700000,52.0,875,Sangat Baik
+Jawa Timur,4200000,48.0,950,Sangat Baik
+Jawa Barat,3800000,45.0,1050,Baik
+DI Yogyakarta,47800,87.6,121,Sangat Baik
+Banten,2800000,42.0,320,Baik
+Sumatera Utara,2100000,38.0,450,Sedang
+Sulawesi Selatan,1800000,35.0,420,Sedang
+Lampung,1600000,33.0,280,Sedang
+Bali,1400000,32.0,120,Sedang
+Sumatera Barat,1300000,30.0,210,Sedang
+Sulawesi Barat,85000,8.5,68,Rendah
+Gorontalo,129533,10.4,45,Rendah
+Kalimantan Utara,180000,12.0,55,Rendah
+Papua Barat,220000,14.0,85,Rendah
+Papua,250000,15.0,120,Rendah

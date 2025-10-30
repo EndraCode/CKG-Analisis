@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cek Kesehatan Gratis (CKG) 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-top">
+                    <div class="logo-section">
+                        <h1>DASHBOARD CEK KESEHATAN GRATIS (CKG) 2025</h1>
+                        <p class="subtitle">Program Kesehatan Preventif Nasional - Data per 30 Oktober 2025</p>
+                    </div>
+                    <div class="update-info">
+                        <span class="update-badge">Last updated: 30 Oktober 2025, 09:00 WIB</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview (Ringkasan)</button>
+            <button class="tab-btn" data-tab="provinsi">Capaian Provinsi</button>
+            <button class="tab-btn" data-tab="temuan">Temuan Kesehatan</button>
+            <button class="tab-btn" data-tab="sekolah">CKG Sekolah</button>
+            <button class="tab-btn" data-tab="trend">Trend Analisis</button>
+            <button class="tab-btn" data-tab="demografi">Demografi</button>
+            <button class="tab-btn" data-tab="rekomendasi">Rekomendasi</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Section 1: Overview -->
+            <section id="overview" class="tab-content active">
+                <div class="section-header">
+                    <h2>Ringkasan Program</h2>
+                    <div class="action-buttons">
+                        <button class="btn-export">📊 Export PDF</button>
+                        <button class="btn-export">📥 Download CSV</button>
+                    </div>
+                </div>
+
+                <div class="status-banner">
+                    <span class="status-label">Status Program:</span>
+                    <span class="status-value on-track">ON TRACK ✓</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card green-accent">
+                        <div class="kpi-icon">👥</div>
+                        <div class="kpi-content">
+                            <h3>Total Pendaftar</h3>
+                            <p class="kpi-value">46.900.000</p>
+                            <span class="kpi-change positive">↑ 340.000/hari</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card blue-accent">
+                        <div class="kpi-icon">✓</div>
+                        <div class="kpi-content">
+                            <h3>Total Terlayani</h3>
+                            <p class="kpi-value">43.900.000</p>
+                            <span class="kpi-change">Tingkat kehadiran: 93.6%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card orange-accent">
+                        <div class="kpi-icon">🎯</div>
+                        <div class="kpi-content">
+                            <h3>Target 2025</h3>
+                            <p class="kpi-value">102.000.000</p>
+                            <span class="kpi-change">Sisa: 58.1 juta</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card red-accent">
+                        <div class="kpi-icon">🏥</div>
+                        <div class="kpi-content">
+                            <h3>Puskesmas Aktif</h3>
+                            <p class="kpi-value">10.200</p>
+                            <span class="kpi-change">38 provinsi, 510 kab/kota</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-card large">
+                        <h3>Capaian Target 2025</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                        <div class="progress-info">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 43%">43%</div>
+                                </div>
+                            </div>
+                            <p class="projection-text">📈 Proyeksi mencapai target: Desember 2025 - Februari 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Capaian Provinsi -->
+            <section id="provinsi" class="tab-content">
+                <div class="section-header">
+                    <h2>Capaian per Provinsi</h2>
+                    <div class="filter-controls">
+                        <select id="sortProvinsi" class="form-control">
+                            <option value="ranking">Urutkan: Ranking</option>
+                            <option value="nama">Urutkan: Nama</option>
+                            <option value="terlayani">Urutkan: Jumlah Terlayani</option>
+                            <option value="capaian">Urutkan: Persentase</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="highlight-section">
+                    <div class="highlight-box green">
+                        <h4>🏆 TOP 5 PERFORMERS</h4>
+                        <ul id="topPerformers"></ul>
+                    </div>
+                    <div class="highlight-box red">
+                        <h4>⚠️ BUTUH INTERVENSI</h4>
+                        <ul id="lowPerformers"></ul>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="provinsiTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ranking</th>
+                                <th>Provinsi</th>
+                                <th>Jumlah Terlayani</th>
+                                <th>Capaian</th>
+                                <th>Puskesmas</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="provinsiTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 3: Temuan Kesehatan -->
+            <section id="temuan" class="tab-content">
+                <div class="section-header">
+                    <h2>Temuan Kesehatan per Kelompok Usia</h2>
+                </div>
+
+                <div class="findings-container">
+                    <div class="finding-category">
+                        <div class="category-header" onclick="toggleCategory('bayi')">
+                            <h3>👶 Bayi Baru Lahir</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div id="bayi" class="category-content">
+                            <div id="bayiChartContainer" class="chart-container" style="height: 300px;">
+                                <canvas id="bayiChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="finding-category">
+                        <div class="category-header" onclick="toggleCategory('balita')">
+                            <h3>🧒 Balita &amp; Anak Pra-Sekolah</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div id="balita" class="category-content">
+                            <div id="balitaChartContainer" class="chart-container" style="height: 300px;">
+                                <canvas id="balitaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="finding-category">
+                        <div class="category-header" onclick="toggleCategory('sekolahusia')">
+                            <h3>🎒 Anak Sekolah</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div id="sekolahusia" class="category-content">
+                            <div id="sekolahUsiaChartContainer" class="chart-container" style="height: 300px;">
+                                <canvas id="sekolahUsiaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="finding-category">
+                        <div class="category-header" onclick="toggleCategory('dewasa')">
+                            <h3>👨 Dewasa</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div id="dewasa" class="category-content">
+                            <div id="dewasaChartContainer" class="chart-container" style="height: 350px;">
+                                <canvas id="dewasaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="finding-category">
+                        <div class="category-header" onclick="toggleCategory('lansia')">
+                            <h3>👴 Lansia</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div id="lansia" class="category-content">
+                            <div id="lansiaChartContainer" class="chart-container" style="height: 300px;">
+                                <canvas id="lansiaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: CKG Sekolah -->
+            <section id="sekolah" class="tab-content">
+                <div class="section-header">
+                    <h2>Program CKG Sekolah</h2>
+                    <p class="info-text">Program dimulai Juli 2025</p>
+                </div>
+
+                <div class="school-summary">
+                    <div class="summary-card">
+                        <h4>Total Siswa Terlayani</h4>
+                        <p class="big-number">11.980.000</p>
+                        <p class="sub-text">dari 50.030.000 target (23.9%)</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Sekolah Aktif</h4>
+                        <p class="big-number">120.600</p>
+                        <p class="sub-text">dari 285.320 target sekolah</p>
+                    </div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <h3>Distribusi per Jenjang</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="sekolahPieChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Progress per Jenjang Pendidikan</h3>
+                        <div class="progress-list" id="sekolahProgressList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Trend Analisis -->
+            <section id="trend" class="tab-content">
+                <div class="section-header">
+                    <h2>Analisis Trend Bulanan</h2>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Pertumbuhan Kumulatif (Februari - Oktober 2025)</h3>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <h3>Pertumbuhan Bulanan</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="growthBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Rata-rata Harian</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="dailyAvgChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projection-banner">
+                    <h4>📊 Proyeksi</h4>
+                    <p>Berdasarkan trend pertumbuhan saat ini, target 102 juta peserta diperkirakan akan tercapai antara <strong>Desember 2025 - Februari 2026</strong></p>
+                    <p>Pertumbuhan rata-rata: <strong>5.6 juta peserta/bulan</strong></p>
+                </div>
+            </section>
+
+            <!-- Section 6: Demografi -->
+            <section id="demografi" class="tab-content">
+                <div class="section-header">
+                    <h2>Demografi Peserta</h2>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <h3>Distribusi Gender</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="genderChart"></canvas>
+                        </div>
+                        <p class="note-text">📌 Perempuan lebih aktif dalam pemeriksaan kesehatan preventif (gap 24.4%)</p>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Kategori Program</h3>
+                        <div class="chart-container" style="height: 350px;">
+                            <canvas id="kategoriChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-details">
+                    <h3>Detail Kategori Program</h3>
+                    <div class="category-grid" id="kategoriGrid"></div>
+                </div>
+            </section>
+
+            <!-- Section 7: Rekomendasi -->
+            <section id="rekomendasi" class="tab-content">
+                <div class="section-header">
+                    <h2>Rekomendasi Strategis</h2>
+                </div>
+
+                <div class="recommendations">
+                    <div class="priority-section">
+                        <h3 class="priority-title high">🔴 PRIORITAS TINGGI</h3>
+                        <div class="recommendation-grid">
+                            <div class="rec-card high">
+                                <div class="rec-number">1</div>
+                                <h4>Intervensi Khusus Papua &amp; Wilayah Timur</h4>
+                                <p>Capaian &lt;15%, perlu mobile health units dan sosialisasi intensif. Alokasikan sumber daya tambahan dan tenaga medis khusus.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Target: +100% dalam 3 bulan</span>
+                                    <span class="metric">Budget: Rp 50M</span>
+                                </div>
+                            </div>
+                            <div class="rec-card high">
+                                <div class="rec-number">2</div>
+                                <h4>Akselerasi Program Sekolah</h4>
+                                <p>Baru 24% dari target 50 juta siswa, perlu kolaborasi intensif dengan Kemendikbud dan optimasi koordinasi dengan dinas pendidikan daerah.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Target: 40% dalam Q1 2026</span>
+                                    <span class="metric">Sekolah: +100.000</span>
+                                </div>
+                            </div>
+                            <div class="rec-card high">
+                                <div class="rec-number">3</div>
+                                <h4>Peningkatan Partisipasi Laki-laki</h4>
+                                <p>Gap gender 24.4%, perlu kampanye targeted untuk laki-laki. Buat program khusus di tempat kerja dan komunitas laki-laki.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Target: Gap &lt;15%</span>
+                                    <span class="metric">Fokus: Usia 25-50 tahun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="priority-section">
+                        <h3 class="priority-title medium">🟠 PRIORITAS SEDANG</h3>
+                        <div class="recommendation-grid">
+                            <div class="rec-card medium">
+                                <div class="rec-number">4</div>
+                                <h4>Optimasi Follow-up Penyakit Terdeteksi</h4>
+                                <p>Tingkatkan sistem rujukan dan monitoring untuk kondisi yang terdeteksi. Pastikan semua peserta mendapat tindak lanjut yang tepat.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Target: 95% follow-up rate</span>
+                                </div>
+                            </div>
+                            <div class="rec-card medium">
+                                <div class="rec-number">5</div>
+                                <h4>Alokasi Sumber Daya Regional</h4>
+                                <p>Redistribusi tenaga medis dan peralatan ke wilayah dengan capaian rendah. Perkuat kapasitas puskesmas di daerah terpencil.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Fokus: 10 provinsi terendah</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="priority-section">
+                        <h3 class="priority-title low">🟢 QUICK WINS</h3>
+                        <div class="recommendation-grid">
+                            <div class="rec-card low">
+                                <div class="rec-number">6</div>
+                                <h4>Replikasi Best Practices Jawa &amp; DIY</h4>
+                                <p>Transfer knowledge dari provinsi berkinerja tinggi (DIY: 87.6%, Jawa Tengah: 52%). Dokumentasikan dan terapkan strategi sukses mereka.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Workshop: 15 provinsi</span>
+                                </div>
+                            </div>
+                            <div class="rec-card low">
+                                <div class="rec-number">7</div>
+                                <h4>Peningkatan Kapasitas Digital</h4>
+                                <p>Integrasi penuh dengan platform SATUSEHAT untuk monitoring real-time. Implementasikan dashboard untuk semua puskesmas.</p>
+                                <div class="rec-metrics">
+                                    <span class="metric">Timeline: Q4 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button class="btn-action primary">📄 Download Laporan Lengkap</button>
+                    <button class="btn-action secondary">📊 Lihat Detail Analisis</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Sumber: Kementerian Kesehatan RI | Platform SATUSEHAT</p>
+            <p>© 2025 Kementerian Kesehatan Republik Indonesia</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Kategori_Usia,Kondisi_Kesehatan,Prevalensi_Persen,Jumlah_Kasus_Estimasi,Prioritas
+Bayi Baru Lahir,Kelainan Saluran Empedu,19.3,8500,Tinggi
+Bayi Baru Lahir,Berat Lahir Rendah,6.1,2700,Tinggi
+Bayi Baru Lahir,Penyakit Jantung Bawaan,5.9,2600,Tinggi
+Balita & Anak Pra-Sekolah,Gigi Karies,31.0,135000,Sangat Tinggi
+Balita & Anak Pra-Sekolah,Anemia (Usia 2 Tahun),9.2,40000,Tinggi
+Balita & Anak Pra-Sekolah,Stunting,5.6,24500,Sangat Tinggi
+Anak Sekolah,Masalah Gigi,45.0,620000,Sangat Tinggi
+Anak Sekolah,Gangguan Mata,35.0,483000,Tinggi
+Anak Sekolah,Aktivitas Fisik Kurang,82.0,1130000,Tinggi
+Dewasa,Aktivitas Fisik Kurang,95.9,24800000,Sedang
+Dewasa,Gigi Karies,43.3,11200000,Tinggi
+Dewasa,Obesitas Sentral,34.9,9000000,Sangat Tinggi
+Dewasa,Hipertensi,20.0,5200000,Sangat Tinggi
+Lansia,Aktivitas Fisik Kurang,96.6,2900000,Sedang
+Lansia,Gigi Karies,60.8,1800000,Tinggi
+Lansia,Hipertensi,40.9,1200000,Sangat Tinggi
